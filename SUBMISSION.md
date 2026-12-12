@@ -6,7 +6,7 @@
 |---|---|
 | Live app | https://brief-lensing-ranq.netlify.app/ (public, no sign-in) |
 | Source code | https://github.com/jayesh-lihekar/brief-lensing (public) |
-| Team | Jayesh Lihekar (backend, deployment, documentation) · Miheersingh Baghale ([@MiheersinghRajput](https://github.com/MiheersinghRajput)) (frontend) |
+| Team | Jayesh Lihekar (backend, deployment, documentation) · Miheersingh Yashpalsingh Baghele ([@MiheersinghRajput](https://github.com/MiheersinghRajput)) (frontend) |
 
 ---
 
@@ -155,7 +155,7 @@ _Not yet completed._ Structured sessions with real users (target: 3–5 freelanc
 
 | Member | Contribution |
 |---|---|
-| **Miheersingh Baghale ([@MiheersinghRajput](https://github.com/MiheersinghRajput))** | Frontend: user interface, page layout and components (request input, status cards, output tabs, requirement list, original-text evidence view, reply panel, sidebar and secondary views), theming and responsive design. |
+| **Miheersingh Yashpalsingh Baghele ([@MiheersinghRajput](https://github.com/MiheersinghRajput))** | Frontend: user interface, page layout and components (request input, status cards, output tabs, requirement list, original-text evidence view, reply panel, sidebar and secondary views), theming and responsive design. |
 | **Jayesh Lihekar** | Backend: analysis engine (normalisation, detectors, evidence verification, labelling, brief/checklist/question generation, change classification), API routes and validation, shared data contract, automated tests, deployment on Netlify, repository management and documentation. |
 
 ---
