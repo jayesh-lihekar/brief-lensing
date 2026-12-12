@@ -45,7 +45,10 @@ The application currently provides:
 - Client reply processing and confirmation.
 - Requirement change history.
 - Saved briefs in the current browser.
+- One-click Markdown export (copy or download a `.md` file).
+- Quick-start example requests and a Ctrl/Cmd + Enter shortcut.
 - Light and Dark themes.
+- Installable web app manifest and app icon.
 
 The analysis engine uses a rules-based architecture with structured validation.
 
@@ -112,7 +115,22 @@ The reply workflow supports:
 
 Rejected replies do not alter accepted requirement items.
 
-### 6. Theme Switching
+### 6. Export and Sharing
+
+- **Copy** puts a complete Markdown brief on the clipboard.
+- **Download** saves the same brief as `brief-lensing-brief-YYYY-MM-DD.md`.
+- The export includes the overview, status summary, every requirement grouped by status, deliverables and pre-start items as checkboxes, and prioritized client questions.
+- If clipboard access is blocked, an inline message explains what happened.
+
+Export logic lives in `src/lib/briefExport.js` and is covered by `tests/stage1/brief-export.test.js`.
+
+### 7. Faster Input
+
+- Example chips appear under an empty request box and fill it in one click.
+- **Ctrl + Enter** (**⌘ + Enter** on macOS) runs the analysis from the keyboard.
+- A hint under the box explains why **Analyze** is disabled while it is empty.
+
+### 8. Theme Switching
 
 The header includes a Light/Dark theme toggle.
 
@@ -200,6 +218,8 @@ brief-lensing/
 │   └── brief-lensing.spec.js
 ├── docs/
 ├── public/
+│   ├── brief-lensing-logo.svg
+│   └── brief-lensing-theme-bootstrap.js
 ├── src/
 │   ├── app/
 │   │   ├── api/
@@ -208,21 +228,27 @@ brief-lensing/
 │   │   │   └── reply/
 │   │   │       └── confirm/
 │   │   ├── globals.css
+│   │   ├── icon.svg
 │   │   ├── layout.js
+│   │   ├── manifest.js
 │   │   └── page.js
 │   ├── components/
+│   │   ├── AnalysisOverview.jsx
+│   │   ├── Icons.jsx
+│   │   ├── IntroOverlay.jsx
 │   │   ├── OriginalText.jsx
 │   │   ├── OutputTabs.jsx
 │   │   ├── ReplyPanel.jsx
 │   │   ├── RequestInput.jsx
 │   │   ├── RequirementList.jsx
 │   │   ├── ResultsSummary.jsx
-│   │   └── ThemeToggle.jsx
+│   │   ├── SecondaryViews.jsx
+│   │   ├── Sidebar.jsx
+│   │   └── TopBar.jsx
 │   ├── engine/
 │   │   ├── data/
 │   │   ├── detectors/
 │   │   ├── generate/
-│   │   ├── llm/
 │   │   ├── analyze.js
 │   │   ├── changeTypes.js
 │   │   ├── normalise.js
@@ -230,14 +256,17 @@ brief-lensing/
 │   │   └── verify.js
 │   ├── hooks/
 │   │   ├── useAnalysis.js
-│   │   └── useSavedBriefs.js
+│   │   ├── useSavedBriefs.js
+│   │   └── useTheme.js
 │   ├── lib/
 │   │   ├── api/
-│   │   └── storage/
+│   │   ├── storage/
+│   │   └── briefExport.js
 │   └── shared/
 │       ├── constants.js
-│       ├── examples.js
-│       └── schemas.js
+│       ├── exampleRequests.js
+│       ├── schemas.js
+│       └── storageKeys.js
 ├── tests/
 │   ├── api/
 │   └── stage1/
@@ -253,10 +282,11 @@ brief-lensing/
 - `src/engine/`: Analysis, detection, normalization, verification, generation, and reply processing.
 - `src/engine/detectors/`: Requirement-specific detection modules.
 - `src/engine/generate/`: Brief, checklist, and question generation.
-- `src/shared/`: Shared constants, schemas, and examples.
+- `src/shared/`: Shared constants, schemas, example requests, and the single list of browser storage keys (`storageKeys.js`).
 - `src/components/`: User interface components.
-- `src/hooks/`: Client-side analysis and saved-brief state.
+- `src/hooks/`: Client-side analysis, saved-brief, and theme state.
 - `src/lib/api/`: Frontend API client.
+- `src/lib/briefExport.js`: Pure Markdown export helpers.
 - `src/lib/storage/`: Browser storage helpers and saved-brief repository.
 - `src/app/api/`: Next.js API routes.
 - `tests/`: Vitest unit and integration tests.
@@ -278,8 +308,6 @@ brief-lensing/
 git clone https://github.com/jayesh-lihekar/brief-lensing.git
 cd brief-lensing
 ```
-
-Replace the placeholder with the actual repository URL.
 
 ### 2. Install dependencies
 
@@ -532,14 +560,15 @@ Ensure port `3100` is available.
 npm run lint
 ```
 
-Lint is a configured command; a clean lint result should be verified separately before release.
+The current codebase passes lint with no reported problems.
 
 ### Last verified test baseline
 
 During the current development cycle:
 
-- Vitest: 327 tests passed across 23 test files.
-- Playwright: 4 browser E2E tests passed.
+- Vitest: 337 tests passed across 25 test files.
+- Playwright: 5 browser E2E tests passed.
+- ESLint: no problems reported.
 - Production build: passed.
 
 These are development verification results and may change as the codebase evolves.
@@ -622,7 +651,7 @@ The following work is not represented as completed functionality.
 
 Brief Lensing is an actively developed MVP.
 
-The current verified baseline includes requirement analysis, evidence navigation, client reply confirmation, six change-type classification tests, theme preference persistence, 327 Vitest tests, and four Playwright E2E tests.
+The current verified baseline includes requirement analysis, evidence navigation, client reply confirmation, Markdown export, six change-type classification tests, theme preference persistence, 337 Vitest tests, and five Playwright E2E tests.
 
 Production deployment and the remaining roadmap features are still pending.
 

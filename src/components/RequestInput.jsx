@@ -1,0 +1,198 @@
+"use client";
+
+import { MAX_INPUT_CHARS } from "../shared/constants.js";
+import { EXAMPLE_REQUESTS } from "../shared/exampleRequests.js";
+import { ArrowRightIcon, FileTextIcon, SparklesIcon } from "./Icons.jsx";
+
+export default function RequestInput({
+  value,
+  onChange,
+  onClear,
+  onAnalyze,
+  onNewBrief,
+  onSaveBrief,
+  savedNotice = false,
+  isComplete = false,
+  onSubmit,
+  isAnalyzing = false,
+  isLoading = false,
+  error = "",
+  maxChars = MAX_INPUT_CHARS,
+}) {
+  const busy = isAnalyzing || isLoading;
+  const charCount = value.length;
+  const remaining = maxChars - charCount;
+  const submitHandler = onAnalyze || onSubmit;
+
+  const isEmpty = value.trim().length === 0;
+  const canSubmit = !busy && !isEmpty;
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    if (canSubmit) submitHandler?.();
+  }
+
+  // Ctrl+Enter (Windows/Linux) or Cmd+Enter (macOS) analyzes without leaving the keyboard.
+  function handleKeyDown(event) {
+    if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      if (canSubmit) submitHandler?.();
+    }
+  }
+
+  return (
+    <section
+      aria-labelledby="create-brief-heading"
+      className="tb-enter-card-left flex w-full shrink-0 flex-col rounded-[16px] border border-[var(--tb-border)] bg-[var(--tb-surface)] p-5 shadow-[var(--tb-shadow-card)] w-full"
+    >
+      <h1
+        id="create-brief-heading"
+        className="font-serif text-[23px] font-semibold leading-[1.2] tracking-[-0.015em] text-[var(--tb-ink)]"
+      >
+        Create a Project Brief
+      </h1>
+      <p className="mt-2 text-[13px] leading-[1.48] text-[var(--tb-ink-secondary)]">
+        Paste your client&apos;s request and let Brief Lensing analyze it, extract
+        key details, and create a clear project brief.
+      </p>
+
+      <form onSubmit={handleSubmit} className="mt-4 flex flex-1 flex-col">
+        <div className="flex flex-1 flex-col overflow-hidden rounded-[12px] border border-[var(--tb-border)] bg-[var(--tb-surface-pure)] transition-[border-color,box-shadow] duration-200 focus-within:border-[var(--tb-forest)] focus-within:shadow-[0_0_0_3px_rgba(30,77,59,0.08)]">
+          <div className="flex items-center justify-between border-b border-[var(--tb-border)] bg-[var(--tb-surface-subtle)] px-3.5 py-2.5">
+            <label
+              htmlFor="client-request-textarea"
+              className="flex items-center gap-2 text-[13.5px] font-semibold text-[var(--tb-ink)]"
+            >
+              <FileTextIcon className="h-4 w-4 text-[var(--tb-ink-secondary)]" />
+              <span>Client Request</span>
+            </label>
+            <div className="flex items-center gap-3">
+              {isComplete ? (
+                <button
+                  type="button"
+                  onClick={onSaveBrief}
+                  disabled={busy}
+                  className="tb-btn-press inline-flex h-7 items-center gap-1 rounded-[7px] border border-[var(--tb-border-strong)] bg-[var(--tb-surface-pure)] px-2.5 text-[12px] font-medium text-[var(--tb-ink)] hover:bg-[var(--tb-surface-muted)] disabled:opacity-50"
+                >
+                  {savedNotice ? "✓ Saved" : "Save Brief"}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                onClick={onClear}
+                disabled={charCount === 0 || busy}
+                className="tb-btn-press cursor-pointer text-[13px] font-medium text-[var(--tb-ink-secondary)] hover:text-[var(--tb-ink)] disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                Clear
+              </button>
+              {isComplete ? (
+                <span
+                  role="status"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tb-confirmed-border)] bg-[var(--tb-confirmed-bg)] px-2.5 py-1 text-[11.5px] font-semibold text-[var(--tb-confirmed-ink)]"
+                >
+                  <span aria-hidden="true">✓</span>
+                  Complete
+                </span>
+              ) : null}
+            </div>
+          </div>
+
+          <textarea
+            id="client-request-textarea"
+            aria-label="Client request text"
+            value={value}
+            onChange={(event) => onChange(event.target.value.slice(0, maxChars))}
+            onKeyDown={handleKeyDown}
+            aria-describedby="request-input-hint"
+            maxLength={maxChars}
+            rows={8}
+            placeholder="Paste the client's email, message, or brief notes here..."
+            className="min-h-[280px] w-full flex-1 resize-y border-0 bg-[var(--tb-surface-pure)] px-3.5 pt-3 pb-1 text-[13.5px] leading-[1.55] text-[var(--tb-ink)] placeholder:text-[var(--tb-ink-muted)] focus:outline-none"
+          />
+
+          {isEmpty && !busy ? (
+            <div className="flex flex-wrap items-center gap-2 bg-[var(--tb-surface-pure)] px-3.5 pb-2">
+              <span className="text-[12px] text-[var(--tb-ink-muted)]">Try an example:</span>
+              {EXAMPLE_REQUESTS.map((example) => (
+                <button
+                  key={example.id}
+                  type="button"
+                  onClick={() => onChange(example.text.slice(0, maxChars))}
+                  className="tb-btn-press cursor-pointer rounded-full border border-[var(--tb-border)] bg-[var(--tb-surface-subtle)] px-2.5 py-1 text-[12px] font-medium text-[var(--tb-ink-secondary)] hover:border-[var(--tb-forest)] hover:text-[var(--tb-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tb-forest)]"
+                >
+                  {example.title}
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          <div className="flex items-center justify-between gap-3 bg-[var(--tb-surface-pure)] px-3.5 pt-1 pb-2.5">
+            <span id="request-input-hint" className="text-[11.5px] text-[var(--tb-ink-muted)]">
+              {isEmpty
+                ? "Paste a request to enable analysis."
+                : "Press Ctrl + Enter (⌘ + Enter on Mac) to analyze."}
+            </span>
+            <span
+              className={`shrink-0 text-[11.5px] tabular-nums transition-colors duration-200 ${
+                remaining < 100
+                  ? "font-medium text-[var(--tb-unclear-ink)]"
+                  : "text-[var(--tb-ink-muted)]"
+              }`}
+            >
+              {charCount.toLocaleString("en-US")} /{" "}
+              {maxChars.toLocaleString("en-US")}
+            </span>
+          </div>
+        </div>
+
+        {error ? (
+          <p
+            role="alert"
+            className="tb-result-reveal mt-2.5 rounded-[8px] border border-[var(--tb-missing-border)] bg-[var(--tb-missing-bg)] px-3 py-2 text-[12.5px] text-[var(--tb-missing-ink)]"
+          >
+            {error}
+          </p>
+        ) : null}
+
+        <div className="mt-4 flex flex-wrap items-center justify-end gap-3">
+        <button
+          type="submit"
+          disabled={!canSubmit}
+          className="tb-btn-press group relative inline-flex h-[46px] min-w-[190px] w-auto cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-[10px] bg-[var(--tb-forest)] px-4 text-[14.5px] font-medium text-white shadow-xs hover:bg-[var(--tb-forest-hover)] hover:shadow-md active:bg-[var(--tb-forest-active)] disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {busy && (
+            <span
+              aria-hidden="true"
+              className="tb-progress-sweep pointer-events-none absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-transparent via-white/15 to-transparent"
+            />
+          )}
+          <SparklesIcon
+            className={`h-4 w-4 transition-transform duration-200 ${
+              busy
+                ? "tb-sparkle-active"
+                : "group-hover:scale-110 group-hover:rotate-6"
+            }`}
+          />
+          <span>{busy ? "Analyzing Request..." : "Analyze Request"}</span>
+          <ArrowRightIcon
+            className={`h-4 w-4 transition-transform duration-200 ${
+              busy ? "translate-x-0.5 opacity-80" : "group-hover:translate-x-1"
+            }`}
+          />
+        </button>
+        {isComplete ? (
+          <button
+            type="button"
+            onClick={onNewBrief}
+            disabled={busy}
+            className="tb-btn-press inline-flex h-[46px] min-w-[150px] cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-[var(--tb-border-strong)] bg-[var(--tb-surface-pure)] px-4 text-[14px] font-semibold text-[var(--tb-ink)] hover:bg-[var(--tb-surface-muted)] disabled:cursor-not-allowed disabled:opacity-55"
+          >
+            <span aria-hidden="true" className="text-[17px] leading-none">+</span>
+            New Brief
+          </button>
+        ) : null}
+        </div>
+      </form>
+    </section>
+  );
+}
