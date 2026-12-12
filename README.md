@@ -597,7 +597,9 @@ http://localhost:3000
 
 ## Vercel Deployment
 
-**Deployment status: Not yet deployed.**
+**Deployment status: Live on Netlify** — https://brief-lensing-ranq.netlify.app/
+
+For the full Round 2 submission write-up (architecture, decisions, services, team contributions), see [`SUBMISSION.md`](SUBMISSION.md).
 
 Suggested deployment workflow:
 
@@ -653,7 +655,7 @@ Brief Lensing is an actively developed MVP.
 
 The current verified baseline includes requirement analysis, evidence navigation, client reply confirmation, Markdown export, six change-type classification tests, theme preference persistence, 337 Vitest tests, and five Playwright E2E tests.
 
-Production deployment and the remaining roadmap features are still pending.
+The app is deployed on Netlify. The remaining roadmap features are still pending.
 
 ---
 
