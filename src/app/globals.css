@@ -50,6 +50,8 @@
   --tb-wave-1: #d4e0cd;
   --tb-wave-2: #c3d4b9;
   --tb-bolt-ink: #236b46;
+  --tb-logo-ink: #1e4d3b;
+  --tb-logo-lens: #2b674f;
 
   --tb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --tb-shadow-card: 0 1px 2px rgba(20, 24, 20, 0.04);
@@ -106,6 +108,8 @@
   --tb-wave-1: #293d31;
   --tb-wave-2: #223329;
   --tb-bolt-ink: #6ac48a;
+  --tb-logo-ink: #8fd3a8;
+  --tb-logo-lens: #6ac48a;
 
   --tb-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
   --tb-shadow-lift: 0 8px 22px -6px rgba(0, 0, 0, 0.45), 0 2px 6px -2px rgba(0, 0, 0, 0.3);

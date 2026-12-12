@@ -142,12 +142,12 @@ export default function IntroOverlay({ onIntroActiveChange }) {
             className="h-10 w-10"
             aria-hidden="true"
           >
-            <rect x="4" y="5" width="14" height="3.2" rx="1.6" fill="#1E4D3B" className="tb-intro-bar-1" />
-            <rect x="4" y="10.5" width="9" height="3.2" rx="1.6" fill="#1E4D3B" className="tb-intro-bar-2" />
-            <rect x="4" y="16" width="6" height="3.2" rx="1.6" fill="#1E4D3B" className="tb-intro-bar-3" />
+            <rect x="4" y="5" width="14" height="3.2" rx="1.6" style={{ fill: "var(--tb-logo-ink)" }} className="tb-intro-bar-1" />
+            <rect x="4" y="10.5" width="9" height="3.2" rx="1.6" style={{ fill: "var(--tb-logo-ink)" }} className="tb-intro-bar-2" />
+            <rect x="4" y="16" width="6" height="3.2" rx="1.6" style={{ fill: "var(--tb-logo-ink)" }} className="tb-intro-bar-3" />
             <g className="tb-intro-bar-4">
-              <circle cx="17.5" cy="16.5" r="5.5" stroke="#2B674F" strokeWidth="2.6" />
-              <path d="M21.4 20.4 24.5 23.5" stroke="#2B674F" strokeWidth="2.8" strokeLinecap="round" />
+              <circle cx="17.5" cy="16.5" r="5.5" style={{ stroke: "var(--tb-logo-lens)" }} strokeWidth="2.6" />
+              <path d="M21.4 20.4 24.5 23.5" style={{ stroke: "var(--tb-logo-lens)" }} strokeWidth="2.8" strokeLinecap="round" />
             </g>
           </svg>
 

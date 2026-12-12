@@ -42,7 +42,7 @@ export default function TopBar({
 
   return (
     <header className="tb-enter-topbar sticky top-0 z-40 w-full border-b border-[var(--tb-border)] bg-[var(--tb-header)]">
-      <div className="mx-auto flex h-[58px] max-w-[1440px] items-center justify-between gap-4 px-5">
+      <div className="mx-auto flex h-[58px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-5">
         <div className="flex min-w-0 items-center gap-3.5">
           <div className="group flex shrink-0 items-center gap-2.5">
             <BrandLogoMark className="h-[26px] w-[26px] transition-transform duration-200 ease-out group-hover:scale-[1.04]" />
@@ -84,10 +84,11 @@ export default function TopBar({
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
               aria-haspopup="menu"
-              className="tb-btn-press flex h-9 cursor-pointer items-center gap-2 rounded-[10px] border border-[var(--tb-border)] bg-[var(--tb-surface)] px-3 text-[13px] font-medium text-[var(--tb-ink)] hover:border-[var(--tb-border-strong)] hover:bg-[var(--tb-surface-muted)]"
+              aria-label="Workspace menu: syncVerse"
+              className="tb-btn-press flex h-9 cursor-pointer items-center gap-2 rounded-[10px] border border-[var(--tb-border)] bg-[var(--tb-surface)] px-2.5 text-[13px] sm:px-3 font-medium text-[var(--tb-ink)] hover:border-[var(--tb-border-strong)] hover:bg-[var(--tb-surface-muted)]"
             >
               <UserBadgeIcon className="h-4 w-4 text-[var(--tb-ink-secondary)]" />
-              <span>syncVerse</span>
+              <span className="hidden sm:inline">syncVerse</span>
               <ChevronDownIcon
                 className={`h-3.5 w-3.5 text-[var(--tb-ink-secondary)] transition-transform duration-200 ${
                   menuOpen ? "rotate-180" : ""
