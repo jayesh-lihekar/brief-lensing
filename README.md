@@ -23,7 +23,7 @@ Brief Lensing is a client-request intelligence application. It analyzes a client
 11. [Storage and Persistence](#storage-and-persistence)
 12. [Testing](#testing)
 13. [Production Build](#production-build)
-14. [Vercel Deployment](#vercel-deployment)
+14. [Netlify Deployment](#netlify-deployment)
 15. [Known Limitations and Roadmap](#known-limitations-and-roadmap)
 
 ---
@@ -595,25 +595,32 @@ http://localhost:3000
 
 ---
 
-## Vercel Deployment
+## Netlify Deployment
 
 **Deployment status: Live on Netlify** — https://brief-lensing-ranq.netlify.app/
 
 For the full Round 2 submission write-up (architecture, decisions, services, team contributions), see [`SUBMISSION.md`](SUBMISSION.md).
 
-Suggested deployment workflow:
+Every push to `main` triggers a new Netlify deploy. To set up a deployment from scratch:
 
-1. Push the verified project to a Git repository.
-2. Import the repository into Vercel.
-3. Configure the project using the Next.js framework preset.
-4. Set the build command to `npm run build`.
-5. Add the required environment variables in the Vercel project settings.
-6. Deploy a preview environment.
-7. Verify the homepage and API endpoints.
-8. Test analysis, replies, theme persistence, and browser behavior.
-9. Promote the verified deployment to production.
+1. In Netlify, choose **Add new site → Import an existing project** and select this GitHub repository.
+2. Use these build settings:
 
-Do not add real API credentials to source files or commit them to Git.
+   | Setting | Value |
+   |---|---|
+   | Branch to deploy | `main` |
+   | Base directory | *(empty: the repo root)* |
+   | Build command | `npm run build` |
+   | Publish directory | `.next` |
+
+3. Add environment variables under **Site configuration → Environment variables**:
+   - `NODE_VERSION` = `22`
+   - `LLM_PROVIDER` = `none`
+   - `MAX_INPUT_CHARS` = `3000`
+4. Deploy, then open `/api/health` on the site URL and confirm it returns `{"ok":true}`.
+5. Check that **Visitor access** protection is off so the link opens without a sign-in.
+
+Netlify detects Next.js and sets up its runtime automatically; no extra plugin is needed. Do not add real API credentials to source files or commit them to Git.
 
 ---
 
@@ -643,7 +650,6 @@ The following work is not represented as completed functionality.
 - Further change-type integration and API scenario coverage.
 - Additional browser E2E coverage.
 - README and technical documentation maintenance.
-- Vercel deployment.
 - Real client testing.
 - Final release validation.
 
